@@ -1,0 +1,220 @@
+{
+  "backgroundColor": [0.05, 0.06, 0.08, 1.0],
+  "defaultTexture": "checker",
+  "description": "Small scene for testing camera, lighting, and data-driven objects.",
+  "environment": {
+    "ambientColor": [1.0, 1.0, 1.0],
+    "ambientStrength": 0.18,
+    "fog": {
+      "color": [0.05, 0.06, 0.08],
+      "enabled": true,
+      "far": 30.0,
+      "near": 8.0
+    },
+    "skyColor": [0.05, 0.06, 0.08]
+  },
+  "name": "Test Scene",
+  "resources": {
+    "materials": {
+      "blueShiny": {
+        "preset": "shiny",
+        "tint": [0.5, 0.65, 1.0]
+      },
+      "greenDefault": {
+        "preset": "lit",
+        "tint": [0.5, 1.0, 0.5]
+      },
+      "groundMatte": {
+        "preset": "matte",
+        "texture": "checker",
+        "tint": [0.7, 0.7, 0.7]
+      },
+      "lampDebug": {
+        "brightness": 3.0,
+        "preset": "lightVisual",
+        "texture": "lamp",
+        "tint": [1.0, 0.8, 0.35]
+      },
+      "redBrick": {
+        "preset": "lit",
+        "texture": "brick",
+        "tint": [1.0, 0.5, 0.5]
+      },
+      "redMatte": {
+        "preset": "matte",
+        "tint": [1.0, 0.5, 0.5]
+      }
+    },
+    "textures": {
+      "checker": "/textures/checker.png",
+      "brick": "/textures/brick.jpg",
+      "lamp": "/textures/lamp.png"
+    }
+  },
+  "objects": [
+    {
+      "components": [
+        {
+          "ambientStrength": 0.25,
+          "color": [1.0, 0.95, 0.85],
+          "direction": [-0.5, -1.0, -0.5],
+          "intensity": 1.0,
+          "type": "DirectionalLight"
+        }
+      ],
+      "id": "sun",
+      "name": "Sun",
+      "transform": {
+        "position": [0, 0, 0]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "groundMatte",
+          "mesh": "plane",
+          "type": "MeshRenderer"
+        },
+        {
+          "bodyType": "static",
+          "isTrigger": false,
+          "layer": "environment",
+          "max": [5, 0.1, 5],
+          "min": [-5, 0, -5],
+          "movable": false,
+          "type": "BoxCollider"
+        }
+      ],
+      "id": "ground",
+      "name": "Ground",
+      "transform": {
+        "position": [0, 0, -2],
+        "scale": [1, 1, 1]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "redMatte",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        },
+        {
+          "axis": [1, 0, 0],
+          "distance": 2,
+          "speed": 1,
+          "type": "MovingPlatformComponent"
+        },
+        {
+          "bodyType": "dynamic",
+          "isTrigger": false,
+          "layer": "environment",
+          "max": [0.5, 0.5, 0.5],
+          "min": [-0.5, -0.5, -0.5],
+          "movable": false,
+          "type": "BoxCollider"
+        }
+      ],
+      "id": "movingPlatform01",
+      "name": "Moving Platform 01",
+      "transform": {
+        "position": [0, 1, -3],
+        "scale": [1, 1, 1]
+      }
+    },
+    {
+      "components": [
+        {
+          "current": 100,
+          "max": 100,
+          "type": "HealthComponent"
+        },
+        {
+          "material": "blueShiny",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        },
+        {
+          "bodyType": "dynamic",
+          "center": [0, 0, 0],
+          "isTrigger": false,
+          "layer": "player",
+          "movable": true,
+          "radius": 0.6,
+          "type": "SphereCollider"
+        },
+        {
+          "coyoteTime": 0.12,
+          "fallGravityMultiplier": 1.8,
+          "gravity": -20,
+          "groundSnapDistance": 0.08,
+          "jumpBufferTime": 0.12,
+          "jumpCutMultiplier": 0.45,
+          "jumpSpeed": 7,
+          "maxFallSpeed": -30,
+          "maxIterations": 3,
+          "minGroundNormalY": 0.65,
+          "skinWidth": 0.001,
+          "speed": 3,
+          "type": "CharacterControllerComponent"
+        },
+        {
+          "type": "PlayerController"
+        }
+      ],
+      "id": "player",
+      "name": "Player",
+      "transform": {
+        "position": [0, 2, -3],
+        "scale": [0.5, 0.5, 0.5]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "greenDefault",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        },
+        {
+          "bodyType": "static",
+          "kind": "coin",
+          "layer": "pickup",
+          "radius": 0.5,
+          "type": "PickupTrigger",
+          "value": 10
+        }
+      ],
+      "id": "pickup1",
+      "name": "Pickup 1",
+      "transform": {
+        "position": [2.5, 0.5, -2],
+        "scale": [0.25, 0.25, 0.25]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "redMatte",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        },
+        {
+          "bodyType": "static",
+          "isTrigger": false,
+          "layer": "environment",
+          "max": [0.5, 0.5, 0.5],
+          "min": [-0.5, -0.5, -0.5],
+          "movable": false,
+          "type": "BoxCollider"
+        }
+      ],
+      "id": "wall01",
+      "name": "Wall 01",
+      "transform": {
+        "position": [1.5, 0.5, -2],
+        "scale": [0.5, 1.0, 2.0]
+      }
+    }
+  ]
+}

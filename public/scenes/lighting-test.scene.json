@@ -1,0 +1,229 @@
+{
+  "backgroundColor": [0.015, 0.015, 0.025, 1.0],
+  "defaultTexture": "brick",
+  "environment": {
+    "ambientColor": [0.5, 0.6, 1.0],
+    "ambientStrength": 0.06,
+    "fog": {
+      "color": [0.015, 0.018, 0.03],
+      "enabled": true,
+      "far": 18.0,
+      "near": 4.0
+    },
+    "skyColor": [0.01, 0.01, 0.018]
+  },
+  "name": "Lighting Test",
+  "resources": {
+    "materials": {
+      "blueShiny": {
+        "preset": "shiny",
+        "tint": [0.5, 0.65, 1.0]
+      },
+      "centerCubeMaterial": {
+        "preset": "shiny",
+        "shininess": 96.0,
+        "specularStrength": 0.9,
+        "tint": [0.4, 0.7, 1.0]
+      },
+      "glassBlue": {
+        "alpha": 0.35,
+        "preset": "transparent",
+        "texture": "white",
+        "tint": [0.4, 0.7, 1.0]
+      },
+      "groundMatte": {
+        "preset": "matte",
+        "texture": "checker",
+        "tint": [0.5, 0.5, 0.5]
+      },
+      "orangeLampVisual": {
+        "brightness": 4.0,
+        "preset": "lightVisual",
+        "texture": "lamp",
+        "tint": [1.0, 0.45, 0.2]
+      },
+      "redMatte": {
+        "preset": "matte",
+        "tint": [1.0, 0.5, 0.5]
+      }
+    },
+    "textures": {
+      "checker": "/textures/checker.png",
+      "brick": "/textures/brick.jpg",
+      "lamp": "/textures/lamp.png"
+    }
+  },
+  "objects": [
+    {
+      "components": [
+        {
+          "material": "groundMatte",
+          "mesh": "plane",
+          "type": "MeshRenderer"
+        }
+      ],
+      "name": "Ground",
+      "transform": {
+        "position": [0, -0.5, 0]
+      }
+    },
+    {
+      "components": [
+        {
+          "ambientStrength": 0.15,
+          "color": [1.0, 1.0, 1.0],
+          "direction": [-0.25, -1.0, -0.25],
+          "intensity": 0.5,
+          "type": "DirectionalLight"
+        }
+      ],
+      "name": "Soft Sun"
+    },
+    {
+      "children": [
+        {
+          "components": [
+            {
+              "material": "orangeLampVisual",
+              "mesh": "cube",
+              "type": "MeshRenderer"
+            }
+          ],
+          "name": "Orange Lamp Visual",
+          "transform": {
+            "scale": [0.15, 0.15, 0.15]
+          }
+        }
+      ],
+      "components": [
+        {
+          "color": [1.0, 0.45, 0.2],
+          "constant": 1.0,
+          "intensity": 3.0,
+          "linear": 0.14,
+          "quadratic": 0.07,
+          "type": "PointLight"
+        },
+        {
+          "center": [0, 0, 0],
+          "height": 1.5,
+          "radius": 2.0,
+          "speed": 1.0,
+          "type": "OrbitComponent"
+        },
+        {
+          "baseIntensity": 3.0,
+          "flickerAmount": 0.5,
+          "frequency": 8.0,
+          "type": "LightFlickerComponent"
+        }
+      ],
+      "name": "Orange Lamp",
+      "transform": {
+        "position": [2, 1.5, 0]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "centerCubeMaterial",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        },
+        {
+          "speed": [0.3, 1.0, 0.2],
+          "type": "RotateComponent"
+        }
+      ],
+      "name": "Center Cube",
+      "transform": {
+        "position": [0, 0.25, 0],
+        "scale": [0.75, 0.75, 0.75]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "glassBlue",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        }
+      ],
+      "id": "glassNear",
+      "name": "Glass Near",
+      "transform": {
+        "position": [-1.0, 0.5, -2.0]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "glassBlue",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        }
+      ],
+      "id": "glassMid",
+      "name": "Glass Mid",
+      "transform": {
+        "position": [0.0, 0.5, -4.0]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "glassBlue",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        }
+      ],
+      "id": "glassFar",
+      "name": "Glass Far",
+      "transform": {
+        "position": [1.0, 0.5, -6.0]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "blueShiny",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        }
+      ],
+      "id": "visibleCube",
+      "name": "Visible Cube",
+      "transform": {
+        "position": [0, 0, -4]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "redMatte",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        }
+      ],
+      "id": "leftCulledCube",
+      "name": "Left Culled Cube",
+      "transform": {
+        "position": [-100, 0, -4]
+      }
+    },
+    {
+      "components": [
+        {
+          "material": "redMatte",
+          "mesh": "cube",
+          "type": "MeshRenderer"
+        }
+      ],
+      "id": "behindCulledCube",
+      "name": "Behind Culled Cube",
+      "transform": {
+        "position": [0, 0, 10]
+      }
+    }
+  ]
+}
